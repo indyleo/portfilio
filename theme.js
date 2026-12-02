@@ -1,15 +1,16 @@
 // theme.js — theme switcher shared by every page.
 // Loaded in <head> (no defer) so the saved theme applies before first paint.
 (function () {
-  const THEMES = ["gruvbox", "nord", "catppuccin", "tokyonight"];
-  const KEY = "theme";
+  const THEMES = ["celeste", "gruvbox", "nord", "catppuccin", "tokyonight"];
+  // Versioned key intentionally resets older saved theme choices to Celeste once.
+  const KEY = "theme-v2";
 
   function saved() {
     try {
       const t = localStorage.getItem(KEY);
-      return THEMES.includes(t) ? t : THEMES[0];
+      return THEMES.includes(t) ? t : "celeste";
     } catch (e) {
-      return THEMES[0];
+      return "celeste";
     }
   }
 

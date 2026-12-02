@@ -11,7 +11,7 @@ Live at [www.linuxlab.work](https://www.linuxlab.work).
   There are a few easter eggs too.
 - **Skip button.** Skips the typing animation. It is skipped automatically
   when the visitor prefers reduced motion.
-- **Theme switcher.** Gruvbox (default), Nord, Catppuccin and Tokyo Night.
+- **Theme switcher.** Celeste (default), Gruvbox, Nord, Catppuccin and Tokyo Night.
   Use the button in the top right or `theme <name>`. The choice is saved in
   `localStorage` and applies on every page.
 - **Live GitHub data.** Project cards show language, stars and last-updated

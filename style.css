@@ -1,5 +1,78 @@
-/* ----------------- Themes (set via data-theme on <html>) ----------------- */
+/* Celeste — Deep Indigo, Aurora Green, Icy Cyan and Celeste Pink. */
 :root,
+:root[data-theme="celeste"] {
+  color-scheme: dark;
+
+  /* Semantic theme tokens used throughout the site. */
+  --bg: #0a0612;
+  --bg-alt: #120c20;
+  --bg-card: #1a122e;
+  --bg-hover: #322d46;
+  --fg: #e2f1f8;
+  --fg-light: #e2f1f8;
+  --fg-muted: #7e8293;
+  --accent: #52eb9e;
+  --accent2: #4deeea;
+  --accent3: #d94f90;
+  --red: #ff9f1c;
+  --border: #46435a;
+
+  /* Full palette, available to future components and custom styling. */
+  --celeste-bg: #0a0612;
+  --celeste-surface: #1a122e;
+  --celeste-text: #e2f1f8;
+  --celeste-green: #52eb9e;
+  --celeste-cyan: #4deeea;
+  --celeste-orange: #ff9f1c;
+  --celeste-pink: #d94f90;
+  --celeste-bg-soft: #120c20;
+  --celeste-bg-raised: #322d46;
+  --celeste-bg-hover: #46435a;
+  --celeste-bg-light: #5e5e73;
+  --celeste-fg-secondary: #cad6e0;
+  --celeste-fg-tertiary: #a6aebb;
+  --celeste-fg-muted: #7e8293;
+  --celeste-amber: #f5bc69;
+  --celeste-mint: #50ecc4;
+  --celeste-green-dim: #44bd82;
+  --celeste-cyan-dim: #40c0bf;
+  --celeste-orange-dim: #ce801a;
+  --celeste-pink-dim: #b04077;
+  --celeste-amber-dim: #c69858;
+  --celeste-mint-dim: #42bea0;
+  --celeste-orange-deep: #915a18;
+  --celeste-orange-deeper: #6b4212;
+  --celeste-green-deep: #32845f;
+  --celeste-green-deeper: #25614a;
+  --celeste-cyan-deep: #2f8689;
+  --celeste-cyan-deeper: #22646a;
+  --celeste-pink-deep: #7c2e57;
+  --celeste-pink-deeper: #5a2241;
+  --celeste-amber-deep: #8b6a42;
+  --celeste-amber-deeper: #6a5033;
+  --celeste-mint-deep: #308474;
+  --celeste-diff-orange: #472c14;
+  --celeste-diff-green: #1c3f35;
+  --celeste-diff-cyan: #1c403e;
+  --celeste-diff-orange-light: #f2c47f;
+  --celeste-diff-green-light: #93eec6;
+  --celeste-diff-cyan-light: #92eedb;
+  --celeste-cava-1: #52eb9e;
+  --celeste-cava-2: #51ecb4;
+  --celeste-cava-3: #4fedc9;
+  --celeste-cava-4: #4eeedf;
+  --celeste-cava-5: #61d7dd;
+  --celeste-cava-6: #89aac3;
+  --celeste-cava-7: #b17caa;
+  --celeste-cava-8: #d94f90;
+  --celeste-white-tint: rgba(226, 241, 248, 0.07);
+  --celeste-cyan-tint: rgba(77, 238, 234, 0.275);
+  --celeste-green-tint: rgba(82, 235, 158, 0.15);
+  --celeste-orange-glow: rgba(255, 159, 28, 0.35);
+  --celeste-glass: rgba(10, 6, 18, 0.7);
+}
+
+/* ----------------- Themes (set via data-theme on <html>) ----------------- */
 :root[data-theme="gruvbox"] {
   /* Tells the browser to render native widgets (autofill, scrollbars,
      form controls) in dark mode. Every theme here is dark; if you ever
@@ -172,13 +245,13 @@ section {
   border-radius: 50%;
 }
 .dot.red {
-  background: #cc241d;
+  background: var(--red);
 }
 .dot.yellow {
-  background: #d79921;
+  background: var(--celeste-amber, #d79921);
 }
 .dot.green {
-  background: #98971a;
+  background: var(--accent);
 }
 
 .terminal-title {
