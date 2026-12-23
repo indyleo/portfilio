@@ -38,9 +38,9 @@ const LINES = [
   { type: "comment", text: "# Editor" },
   { type: "val", text: "Neovim" },
   { type: "comment", text: "# Terminal" },
-  { type: "val", text: "Alacritty" },
+  { type: "val", text: "Kitty" },
   { type: "comment", text: "# Music" },
-  { type: "val", text: "Feishin  Subsonic-Tui" },
+  { type: "val", text: "Feishin" },
   { type: "comment", text: "# Browser" },
   { type: "val", text: "LibreWolf" },
   { type: "blank" },
@@ -143,7 +143,14 @@ async function runTerminal() {
 }
 
 // ── Interactive prompt ─────────────────────────────────────────────────────
-const FILES = ["about.txt", "contact.txt", "install.sh", "projects/", "resume.txt", "uses.txt"];
+const FILES = [
+  "about.txt",
+  "contact.txt",
+  "install.sh",
+  "projects/",
+  "resume.txt",
+  "uses.txt",
+];
 const PAGES = { uses: "uses.html", resume: "resume.html", home: "index.html" };
 const INSTALL_CMD = "curl -fsSL https://www.linuxlab.work/linux | bash";
 const history = [];
@@ -255,11 +262,17 @@ const COMMANDS = {
     codeEl.textContent = "";
     return [];
   },
-  sudo: () => [`<span class="err">indyleo is not in the sudoers file. This incident will be reported.</span>`],
-  vim: () => [`<span class="comment">Nice try. Can't exit it from here either way. (:q!)</span>`],
+  sudo: () => [
+    `<span class="err">indyleo is not in the sudoers file. This incident will be reported.</span>`,
+  ],
+  vim: () => [
+    `<span class="comment">Nice try. Can't exit it from here either way. (:q!)</span>`,
+  ],
   nvim: () => COMMANDS.vim(),
-  exit: () => [`<span class="comment">There's no escape. Try closing the tab.</span>`],
-  hello: () => ["Hi! Type <span class=\"cmd\">help</span> to look around."],
+  exit: () => [
+    `<span class="comment">There's no escape. Try closing the tab.</span>`,
+  ],
+  hello: () => ['Hi! Type <span class="cmd">help</span> to look around.'],
   "rm -rf /": () => [
     `<span class="err">rm: it is dangerous to operate recursively on '/'</span>`,
     `<span class="err">rm: use --no-preserve-root to override this failsafe</span>`,
@@ -280,7 +293,9 @@ async function runCommand(raw) {
       const f = args[0];
       if (!f) return print("usage: cat &lt;file&gt;");
       if (CAT[f]) return printLines(CAT[f]());
-      return print(`<span class="err">cat: ${esc(f)}: no such file or directory</span>`);
+      return print(
+        `<span class="err">cat: ${esc(f)}: no such file or directory</span>`,
+      );
     }
     case "projects": {
       let tag = "";
@@ -298,7 +313,9 @@ async function runCommand(raw) {
       return printLines(COMMANDS.projects(tag));
     }
     case "cd": {
-      const t = (args[0] || "home").replace(/^~\/?|\/$/g, "").replace(/\.html$/, "") || "home";
+      const t =
+        (args[0] || "home").replace(/^~\/?|\/$/g, "").replace(/\.html$/, "") ||
+        "home";
       if (PAGES[t]) {
         print(`<span class="comment"># opening ${PAGES[t]}…</span>`);
         setTimeout(() => (window.location.href = PAGES[t]), 400);
@@ -313,23 +330,37 @@ async function runCommand(raw) {
           `current: <span class="val">${esc(document.documentElement.getAttribute("data-theme"))}</span>  options: ${esc(window.THEMES.join(", "))}`,
         );
       }
-      if (window.setTheme(args[0])) return print(`<span class="comment"># theme set to ${esc(args[0])}</span>`);
-      return print(`<span class="err">theme: unknown theme '${esc(args[0])}'</span> — try ${esc(window.THEMES.join(", "))}`);
+      if (window.setTheme(args[0]))
+        return print(
+          `<span class="comment"># theme set to ${esc(args[0])}</span>`,
+        );
+      return print(
+        `<span class="err">theme: unknown theme '${esc(args[0])}'</span> — try ${esc(window.THEMES.join(", "))}`,
+      );
     }
     case "github": {
       print(`<span class="comment"># fetching from api.github.com…</span>`);
       const repos = await (window.ghRepos || Promise.resolve([]));
-      if (!repos.length) return print(`<span class="err">couldn't reach the GitHub API (rate limited or offline)</span>`);
-      return repos.slice(0, 8).forEach((r) =>
-        print(`${link(r.url, r.name, true)}  <span class="comment"># ${esc(r.lang || "—")}, updated ${esc(ghAgo(r.pushed))}</span>`),
-      );
+      if (!repos.length)
+        return print(
+          `<span class="err">couldn't reach the GitHub API (rate limited or offline)</span>`,
+        );
+      return repos
+        .slice(0, 8)
+        .forEach((r) =>
+          print(
+            `${link(r.url, r.name, true)}  <span class="comment"># ${esc(r.lang || "—")}, updated ${esc(ghAgo(r.pushed))}</span>`,
+          ),
+        );
     }
     case "echo":
       return print(esc(args.join(" ")));
     case "sudo":
       return printLines(COMMANDS.sudo());
     default:
-      return print(`<span class="err">${esc(name)}: command not found</span> — try <span class="cmd">help</span>`);
+      return print(
+        `<span class="err">${esc(name)}: command not found</span> — try <span class="cmd">help</span>`,
+      );
   }
 }
 
@@ -364,10 +395,19 @@ inputEl.addEventListener("keydown", async (e) => {
   } else if (e.key === "Tab") {
     e.preventDefault();
     const v = inputEl.value;
-    const pool = [...Object.keys(COMMANDS), ...FILES, "cat", "cd", "theme", "github", "echo"];
+    const pool = [
+      ...Object.keys(COMMANDS),
+      ...FILES,
+      "cat",
+      "cd",
+      "theme",
+      "github",
+      "echo",
+    ];
     const last = v.split(" ").pop();
     const hits = [...new Set(pool)].filter((c) => last && c.startsWith(last));
-    if (hits.length === 1) inputEl.value = v.slice(0, v.length - last.length) + hits[0];
+    if (hits.length === 1)
+      inputEl.value = v.slice(0, v.length - last.length) + hits[0];
   } else if (e.key === "l" && e.ctrlKey) {
     e.preventDefault();
     COMMANDS.clear();
@@ -417,3 +457,4 @@ const installBtn = document.getElementById("install-copy");
 if (installBtn) {
   installBtn.addEventListener("click", () => copyText(INSTALL_CMD, installBtn));
 }
+
